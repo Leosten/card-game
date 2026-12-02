@@ -139,6 +139,7 @@ func enemy_cycle(enemy: MonsterData):
 	if StatusUtils.action_possible(enemy) == true:
 		var targets = GameManager.grid_manager.get_monster_action_affected_targets(enemy.grid_position, action)
 		apply_enemy_action(action, enemy, targets)
+	action.consume_origin()
 	print("enemy cycle :", str(enemy.cycle_step))
 	enemy.cycle_step +=1
 	enemy.reset_cycle_step()

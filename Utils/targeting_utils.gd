@@ -13,11 +13,14 @@ static func start_targeting(targeting_line : Line2D, card : Card, mouse_pos: Vec
 static func get_monster_action_affected_cells(origin_cell : Vector2i, action : MonsterAction) -> Array[Vector2i]:
 	var absolute_cells: Array[Vector2i] = []
 	var origin_offset: Vector2i = action.area_origin
+	var resolved_origin: Vector2i = action.get_origin(origin_cell)
+	var should_mirror: bool = action.target_mode == MonsterUtils.target_mode.SELF
 
 	for offset in action.area_pattern:
 		var relative: Vector2i = offset - origin_offset
-		relative.x = -relative.x # mirror horizontally so the pattern points left
-		absolute_cells.append(origin_cell + relative)
+		if should_mirror:
+			relative.x = -relative.x # mirror horizontally so melee patterns point left
+		absolute_cells.append(resolved_origin + relative)
 	return absolute_cells
 
 # Returns all absolute grid cells affected when aiming at hover_origin

@@ -16,6 +16,12 @@ enum action_types {
 	PULL
 }
 
+# Where an action's area_pattern gets anchored when resolving affected cells.
+enum target_mode {
+	SELF, # anchored on the monster's own grid_position (melee-style, mirrored to face left)
+	RANDOM_PLAYER_CELL # anchored on a random cell inside PLAYER_TERRITORY, rolled once per use
+}
+
 static func remove_monster_dead_display(monsters_displayed, dead_monster : MonsterData):
 	var index = 0
 	for monster_scene in monsters_displayed:
