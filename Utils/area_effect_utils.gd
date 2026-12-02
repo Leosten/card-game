@@ -1,8 +1,11 @@
 class_name  AreaEffectUtils
 extends Node
 
+static func pattern_origin_single():
+	return Vector2i(0,1)
+
 static func pattern_origin_middle():
-	return Vector2i(0,0)
+	return Vector2i(0,1)
 
 static func pattern_origin_left_middle():
 	return Vector2i(0,1)

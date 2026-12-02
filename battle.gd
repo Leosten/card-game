@@ -48,7 +48,7 @@ func _ready() -> void:
 	battle_state = GameManager.battle_state
 
 	spawn_player_character()
-	spawn_companion_character()
+	#spawn_companion_character()
 	new_stage()
 	Events.request_window_open.emit('map', {"selection": true})
 

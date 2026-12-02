@@ -7,10 +7,10 @@
 [node name="Background" type="Node2D" parent="." unique_id=575436353]
 
 [node name="Background" type="TextureRect" parent="Background" unique_id=952474786]
-offset_left = 4.0
-offset_top = 2.0
-offset_right = 1924.0
-offset_bottom = 1082.0
+offset_left = 2.0
+offset_top = -55.0
+offset_right = 1922.0
+offset_bottom = 1025.0
 mouse_filter = 2
 texture = ExtResource("1_i8r7u")
 
