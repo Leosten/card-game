@@ -10,6 +10,7 @@ var target_highlight_grid : TileMapLayer
 var enemy_action_highlight_grid : TileMapLayer
 
 var cell_data_map: Dictionary = {}
+var monster_preview_cells: Dictionary = {} # MonsterData -> Array[Vector2i]
 
 func draw_battlefield_squares() -> void:
 	main_grid.clear()
@@ -99,25 +100,43 @@ func update_card_aoe_preview(hover_origin: Vector2i, active_card: CardData, targ
 			continue
 		target_grid.set_cell(cell, GridUtils.SQUARE_SOURCE_ID, Vector2i.ZERO, GridUtils.HIGHLIGHT_SQUARE_ALT_ID)
 
-func update_monster_aoe_preview(monster_pos: Vector2i, action: MonsterAction) -> void:
+func update_monster_aoe_preview(monster_pos: Vector2i, action: MonsterAction, monster: MonsterData = null) -> void:
 	if action.area_pattern.is_empty():
 		print("action has no pattern")
+		if monster != null:
+			monster_preview_cells.erase(monster)
 		return
 	var target_cells := TargetingUtils.get_monster_action_affected_cells(monster_pos, action)
 	print("target_cells: ", target_cells)
+	if monster != null:
+		monster_preview_cells[monster] = target_cells
 	for cell in target_cells:
 		if not ARENA_BOUNDS.has_point(cell):
 			print("action out of arena bounds")
 			continue
 		enemy_action_highlight_grid.set_cell(cell, GridUtils.SQUARE_SOURCE_ID, Vector2i.ZERO, GridUtils.ENEMY_HIGHLIGHT_SQUARE_ALT_ID)
 
-func clear_monster_aoe_preview(monster_pos: Vector2i, action: MonsterAction) -> void:
+func clear_monster_aoe_preview(monster_pos: Vector2i, action: MonsterAction, monster: MonsterData = null) -> void:
 	if action.area_pattern.is_empty():
 		print("action has no pattern")
 		return
 	var target_cells := TargetingUtils.get_monster_action_affected_cells(monster_pos, action)
 	for cell in target_cells:
 		enemy_action_highlight_grid.erase_cell(cell)
+	if monster != null:
+		monster_preview_cells.erase(monster)
+
+# Toggles the "glow" look (soft white) on a monster's currently previewed
+# attack squares, so hovering a monster highlights which red squares belong
+# to it. Falls back silently if that monster has no active preview.
+func set_monster_preview_glow(monster: MonsterData, glow: bool) -> void:
+	if not monster_preview_cells.has(monster):
+		return
+	var alt_id := GridUtils.ENEMY_HIGHLIGHT_SQUARE_GLOW_ALT_ID if glow else GridUtils.ENEMY_HIGHLIGHT_SQUARE_ALT_ID
+	for cell in monster_preview_cells[monster]:
+		if not ARENA_BOUNDS.has_point(cell):
+			continue
+		enemy_action_highlight_grid.set_cell(cell, GridUtils.SQUARE_SOURCE_ID, Vector2i.ZERO, alt_id)
 
 func stop_aoe_preview():
 	target_highlight_grid.clear()

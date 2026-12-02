@@ -46,6 +46,7 @@ func load_monster_scenes_for_level():
 			monster_scene.z_index = 200
 			monster_scene.init_data(monster_data)
 			monster_scene.hovered.connect(_on_monster_hovered)
+			monster_scene.unhovered.connect(_on_monster_unhovered)
 			monster_scene.dead.connect(_on_monster_dead)
 			occupied_numbers.shuffle()
 			var row = occupied_numbers.pop_back()
@@ -59,15 +60,18 @@ func get_monster_scene_from_name(monster_name):
 		return
 	return monster.instantiate()
 
-func _on_monster_hovered():
-	pass
+func _on_monster_hovered(monster : MonsterData):
+	GameManager.grid_manager.set_monster_preview_glow(monster, true)
+
+func _on_monster_unhovered(monster : MonsterData):
+	GameManager.grid_manager.set_monster_preview_glow(monster, false)
 
 func _on_monster_dead(monster : MonsterData):
 	print("monster %s dead!" % monster.name)
 	Events.monster_dead.emit(monster)
 	level_monsters.erase(monster)
 	GameManager.grid_manager.clear_cell_data(monster.grid_position)
-	GameManager.grid_manager.clear_monster_aoe_preview(monster.grid_position, monster.get_action())
+	GameManager.grid_manager.clear_monster_aoe_preview(monster.grid_position, monster.get_action(), monster)
 	check_monsters_dead()
 	monsters_displayed = MonsterUtils.remove_monster_dead_display(monsters_displayed, monster)
 

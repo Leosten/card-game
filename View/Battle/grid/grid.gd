@@ -29,4 +29,4 @@ func preview_enemy_actions():
 	var enemies = GameManager.monster_manager.level_monsters
 	for enemy : MonsterData in enemies:
 		var monster_action = enemy.get_action()
-		grid_manager.update_monster_aoe_preview(enemy.grid_position, monster_action)
+		grid_manager.update_monster_aoe_preview(enemy.grid_position, monster_action, enemy)

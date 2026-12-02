@@ -125,6 +125,16 @@ shadow_color = Color(0, 0, 0, 0.32941177)
 shadow_size = 5
 shadow_offset = Vector2(0, 10)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glow8k"]
+bg_color = Color(0.85, 0.6, 0.67, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 14
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vacyi"]
 bg_color = Color(0.9025943, 0.55110556, 0.6257152, 0.5137255)
 border_width_left = 4
@@ -299,6 +309,8 @@ closeButton/styles/normal = SubResource("StyleBoxFlat_tw2mr")
 closeButton/styles/pressed = SubResource("StyleBoxFlat_krvcn")
 enemyHighlightSquare/base_type = &"PanelContainer"
 enemyHighlightSquare/styles/panel = SubResource("StyleBoxFlat_abfyu")
+enemyHighlightSquareGlow/base_type = &"PanelContainer"
+enemyHighlightSquareGlow/styles/panel = SubResource("StyleBoxFlat_glow8k")
 enemySquare/base_type = &"PanelContainer"
 enemySquare/styles/panel = SubResource("StyleBoxFlat_vacyi")
 highlightSquare/base_type = &"PanelContainer"

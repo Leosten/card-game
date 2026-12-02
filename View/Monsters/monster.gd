@@ -5,6 +5,7 @@ extends TargetCharacter
 
 signal clicked(monster_data: MonsterData)
 signal hovered(monster_data: MonsterData)
+signal unhovered(monster_data: MonsterData)
 signal dead(monster_data: MonsterData)
 
 @onready var monster_predictive = $MonsterPredictive
@@ -44,6 +45,9 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 
 func _on_area_2d_mouse_entered() -> void:
 	hovered.emit(monster_data)
+
+func _on_area_2d_mouse_exited() -> void:
+	unhovered.emit(monster_data)
 
 func on_monster_dead():
 	animating = true
