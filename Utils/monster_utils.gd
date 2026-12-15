@@ -19,7 +19,8 @@ enum action_types {
 # Where an action's area_pattern gets anchored when resolving affected cells.
 enum target_mode {
 	SELF, # anchored on the monster's own grid_position (melee-style, mirrored to face left)
-	RANDOM_PLAYER_CELL # anchored on a random cell inside PLAYER_TERRITORY, rolled once per use
+	RANDOM_PLAYER_CELL, # truly random: avoids duplicating itself / other monsters' random rolls this turn, but can still land on a cell a SELF-mode melee attack is also hitting this turn
+	RANDOM_PLAYER_CELL_TARGETED # same as RANDOM_PLAYER_CELL, but also avoids cells already claimed by deterministic SELF-mode melee attacks this turn
 }
 
 static func remove_monster_dead_display(monsters_displayed, dead_monster : MonsterData):

@@ -11,6 +11,7 @@ var map_manager : MapManager
 var ui_manager : UiManager
 var grid_manager : GridManager
 var character_manager : CharacterManager
+var monster_targeting_manager : MonsterTargetingManager
 var battle_state : BattleState
 var char_scene : PackedScene = null
 var companion_scene : PackedScene = null
@@ -36,6 +37,7 @@ func _ready() -> void:
 	monster_manager = MonsterManager.new()
 	grid_manager = GridManager.new()
 	character_manager = CharacterManager.new()
+	monster_targeting_manager = MonsterTargetingManager.new()
 	
 	init_player(char_id)
 	init_companion(companion_id)
