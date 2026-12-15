@@ -153,6 +153,7 @@ func _on_player_turn_end():
 	await launch_enemy_turn()
 
 func _on_player_turn_start():
+	GameManager.monster_targeting_manager.resolve_turn_targets(monster_manager.level_monsters)
 	Events.turn_start.emit()
 	battle_state.replenish_player_mana()
 	enemy_turn = false
