@@ -16,6 +16,7 @@ func get_label_by_action(monster_act: MonsterAction):
 	match monster_act.type:
 		MonsterUtils.action_types.DAMAGE:
 			label.text = str(monster_act.damage)
+			icon.modulate = Color(0.741, 0.318, 0.427, 1.0)
 		MonsterUtils.action_types.DAMAGE_STATUS:
 			label.hide()
 		MonsterUtils.action_types.SHIELD:

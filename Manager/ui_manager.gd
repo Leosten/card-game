@@ -55,7 +55,7 @@ func get_status_icon(status_type : StatusUtils.names) -> Texture2D:
 func get_monster_action_icon(action_type : MonsterUtils.action_types):
 	match action_type:
 		MonsterUtils.action_types.DAMAGE:
-			return get_icon_by_name('damage')
+			return get_icon_by_name('damage_64')
 		MonsterUtils.action_types.DAMAGE_STATUS:
 			return get_icon_by_name('status_damage_green')
 		MonsterUtils.action_types.SHIELD:

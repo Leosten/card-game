@@ -13,7 +13,8 @@ enum action_types {
 	MOVE_RANDOMLY,
 	MOVE_TARGET,
 	PUSH,
-	PULL
+	PULL,
+	NONE
 }
 
 # Where an action's area_pattern gets anchored when resolving affected cells.

@@ -61,10 +61,10 @@ func get_monster_scene_from_name(monster_name):
 	return monster.instantiate()
 
 func _on_monster_hovered(monster : MonsterData):
-	GameManager.grid_manager.set_monster_preview_glow(monster, true)
+	GameManager.grid_manager.set_monster_preview_highlight(monster, true)
 
 func _on_monster_unhovered(monster : MonsterData):
-	GameManager.grid_manager.set_monster_preview_glow(monster, false)
+	GameManager.grid_manager.set_monster_preview_highlight(monster, false)
 
 func _on_monster_dead(monster : MonsterData):
 	print("monster %s dead!" % monster.name)

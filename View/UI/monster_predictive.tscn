@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://qhr5u43axak2"]
 
 [ext_resource type="Script" uid="uid://uoi4m570timg" path="res://View/UI/monster_predictive.gd" id="1_epc8l"]
-[ext_resource type="Texture2D" uid="uid://o4oxo63j7hym" path="res://Art/UI/icons/damage.png" id="2_s8dss"]
+[ext_resource type="Texture2D" uid="uid://dwojne61e48fb" path="res://Art/UI/icons/damage_64.png" id="2_s8dss"]
 
 [sub_resource type="Theme" id="Theme_s8dss"]
 
@@ -44,11 +44,9 @@ size_flags_horizontal = 3
 
 [node name="Icon" type="TextureRect" parent="AnchorPredictive/PredictivePanel/HBoxContainer/CenterContainer2" unique_id=1010462217]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(75, 75)
+custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture = ExtResource("2_s8dss")
-expand_mode = 1
-stretch_mode = 4
 
 [node name="CenterContainer" type="CenterContainer" parent="AnchorPredictive/PredictivePanel/HBoxContainer" unique_id=1546836695]
 layout_mode = 2

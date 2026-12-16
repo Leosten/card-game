@@ -129,10 +129,10 @@ func clear_monster_aoe_preview(monster_pos: Vector2i, action: MonsterAction, mon
 # Toggles the "glow" look (soft white) on a monster's currently previewed
 # attack squares, so hovering a monster highlights which red squares belong
 # to it. Falls back silently if that monster has no active preview.
-func set_monster_preview_glow(monster: MonsterData, glow: bool) -> void:
+func set_monster_preview_highlight(monster: MonsterData, glow: bool) -> void:
 	if not monster_preview_cells.has(monster):
 		return
-	var alt_id := GridUtils.ENEMY_HIGHLIGHT_SQUARE_GLOW_ALT_ID if glow else GridUtils.ENEMY_HIGHLIGHT_SQUARE_ALT_ID
+	var alt_id := GridUtils.HIGHLIGHT_SQUARE_ALT_ID if glow else GridUtils.ENEMY_HIGHLIGHT_SQUARE_ALT_ID
 	for cell in monster_preview_cells[monster]:
 		if not ARENA_BOUNDS.has_point(cell):
 			continue
